@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10070d">
+  <title>Книга для тебя</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="book-app">
+    <section class="book-cover-screen" id="coverView" aria-labelledby="coverTitle">
+      <span class="cover-screen-backdrop" aria-hidden="true"></span>
+      <div class="cover-book">
+        <span class="cover-book-spine" aria-hidden="true"></span>
+        <span class="cover-pages" aria-hidden="true"></span>
+        <button class="cover-face" id="openBookButton" type="button" aria-label="Открыть книгу «Книга для тебя»">
+          <span class="cover-label">ЛИЧНАЯ КНИГА</span>
+          <span class="cover-title" id="coverTitle">Книга для тебя</span>
+          <span class="cover-ornament" aria-hidden="true">✦</span>
+          <span class="cover-open-hint">Открыть книгу</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="book-reading" id="bookView" aria-label="Открытая книга" hidden>
+      <div class="book-spread" id="bookSpread" data-spread="1">
+        <div class="book-spread-face spread-front" id="spreadFront">
+          <section class="book-left-page intro-page" aria-label="Первая страница, Вступление">
+          <span class="page-kicker">ГЛАВА 01</span>
+          <button class="page-art gift-trigger" id="openIntroPage" type="button" aria-label="Открыть подарок">
+            <svg class="gift-illustration" viewBox="0 0 220 260" aria-hidden="true" focusable="false">
+              <path class="gift-glyph" fill-rule="evenodd" d="M54 65 H109 C149 65 171 87 171 124 C171 161 149 185 109 185 H54 V179 H63 C71 179 74 175 74 168 V82 C74 75 70 71 63 71 H54 Z M94 73 V177 H109 C137 177 149 154 149 125 C149 94 136 73 110 73 Z"/>
+              <g class="gift-vines">
+              <g class="vine-stems">
+                <path pathLength="1" d="M62 69 C76 59 96 66 96 79 C96 94 72 101 72 116 C72 131 98 135 97 151 C96 169 73 172 73 185 C73 201 89 215 82 245"/>
+                <path pathLength="1" d="M104 68 C124 60 146 77 157 93 C170 108 173 123 165 139 C159 153 145 160 147 174 C149 188 167 193 166 209 C165 226 156 234 160 248"/>
+                <path pathLength="1" d="M75 111 C64 121 69 139 64 153 C59 168 50 176 54 191 C58 204 62 211 57 222"/>
+                <path pathLength="1" d="M157 92 C171 99 178 115 178 130 C178 143 185 151 182 164"/>
+                <path pathLength="1" d="M93 158 C108 166 113 181 109 197 C105 213 114 225 111 235"/>
+              </g>
+              <g class="vine-leaves">
+                <path d="M76 67 Q59 65 52 51 Q70 50 76 67Z"/>
+                <path d="M91 76 Q88 58 99 48 Q106 64 91 76Z"/>
+                <path d="M81 105 Q63 102 57 87 Q75 88 81 105Z"/>
+                <path d="M82 125 Q97 111 110 116 Q101 130 82 125Z"/>
+                <path d="M96 148 Q110 135 122 140 Q112 153 96 148Z"/>
+                <path d="M79 190 Q62 186 58 173 Q74 175 79 190Z"/>
+                <path d="M85 223 Q99 213 109 219 Q99 230 85 223Z"/>
+                <path d="M85 239 Q71 235 67 223 Q82 225 85 239Z"/>
+                <path d="M122 63 Q126 48 138 43 Q139 58 122 63Z"/>
+                <path d="M151 82 Q163 70 177 74 Q169 87 151 82Z"/>
+                <path d="M166 111 Q151 108 146 96 Q161 97 166 111Z"/>
+                <path d="M157 159 Q144 153 141 141 Q155 144 157 159Z"/>
+                <path d="M170 195 Q185 185 197 191 Q187 202 170 195Z"/>
+                <path d="M164 232 Q149 228 146 215 Q160 218 164 232Z"/>
+                <path d="M59 166 Q46 161 42 150 Q56 152 59 166Z"/>
+                <path d="M109 200 Q123 190 134 196 Q125 207 109 200Z"/>
+              </g>
+              </g>
+            </svg>
+          </button>
+          <span class="page-title">Вступление</span>
+          <span class="page-accent" aria-hidden="true"></span>
+          <span class="page-open-hint">Нажми на D, чтобы открыть подарок</span>
+          </section>
+
+          <section class="book-right-page" aria-label="Страница 2">
+            <button class="chapter-two-entry" id="openChapterTwoPage" type="button" aria-label="Открыть новогоднюю главу">
+              <span class="page-kicker">ГЛАВА 02</span>
+              <svg class="new-year-tree" viewBox="0 0 240 260" aria-hidden="true" focusable="false">
+                <g class="tree-snow" fill="#ad9eae">
+                  <circle cx="33" cy="58" r="2"/><circle cx="201" cy="69" r="2.5"/>
+                  <circle cx="22" cy="130" r="1.7"/><circle cx="215" cy="143" r="1.8"/>
+                  <circle cx="55" cy="24" r="1.7"/><circle cx="182" cy="30" r="1.6"/>
+                  <path d="M37 89h10m-5-5v10M194 103h8m-4-4v8" stroke="#ad9eae" stroke-width="1.4"/>
+                </g>
+                <path d="M112 202h16l4 36h-24z" fill="#795b4e"/>
+                <path d="M120 32 Q106 64 78 86 Q89 87 98 82 Q87 101 63 118 Q78 120 90 112 Q76 137 48 153 Q64 158 80 149 Q63 177 32 194 Q51 201 70 191 Q55 210 26 221 Q69 239 120 224 Q171 239 214 221 Q185 210 170 191 Q189 201 208 194 Q177 177 160 149 Q176 158 192 153 Q164 137 150 112 Q162 120 177 118 Q153 101 142 82 Q151 87 162 86 Q134 64 120 32Z" fill="#244d3b"/>
+                <path d="M120 35 Q108 67 83 84 Q102 79 113 68 Q100 101 72 115 Q97 111 112 96 Q96 135 57 150 Q89 146 110 128 Q88 174 41 192 Q79 187 107 164 Q85 207 36 220 Q78 229 120 214Z" fill="#39664b"/>
+                <path d="M120 35 Q132 69 157 84 Q140 80 128 67 Q143 101 171 116 Q146 110 130 95 Q146 136 185 151 Q156 145 134 126 Q155 173 201 192 Q163 186 136 164 Q156 204 205 220 Q167 230 120 214Z" fill="#315b43"/>
+                <g fill="none" stroke="#a9c1a6" stroke-width="2.3" stroke-linecap="round" opacity=".8">
+                  <path d="M92 80q13-2 22-13M131 76q9 7 19 8M75 111q19-3 32-16M137 102q13 10 29 13"/>
+                  <path d="M57 147q27-4 47-22M141 131q21 17 43 20M43 188q31-5 58-26M144 168q23 19 50 24M40 218q33-3 58-18M148 204q24 15 50 17"/>
+                </g>
+                <g fill="none" stroke="#d3aa62" stroke-width="1.6" stroke-linecap="round">
+                  <path d="M95 86 Q119 103 151 91 M76 121 Q115 146 169 125 M58 160 Q114 187 185 165 M41 200 Q116 225 201 202"/>
+                </g>
+                <g class="tree-baubles">
+                  <circle cx="104" cy="91" r="5" fill="#c56c76"/><circle cx="139" cy="104" r="5.5" fill="#dfb66f"/>
+                  <circle cx="88" cy="130" r="6" fill="#e1ba76"/><circle cx="121" cy="139" r="6" fill="#bd6071"/>
+                  <circle cx="158" cy="145" r="5.5" fill="#d7a364"/><circle cx="74" cy="175" r="5.5" fill="#c56c76"/>
+                  <circle cx="104" cy="184" r="6" fill="#dfb66f"/><circle cx="143" cy="178" r="6.5" fill="#c56c76"/>
+                  <circle cx="172" cy="188" r="5" fill="#dfb66f"/><circle cx="131" cy="211" r="5.5" fill="#dfb66f"/>
+                </g>
+                <g class="tree-lights" fill="#ffe5a0">
+                  <circle cx="111" cy="76" r="2.6"/><circle cx="127" cy="86" r="2.5"/>
+                  <circle cx="90" cy="119" r="2.5"/><circle cx="109" cy="132" r="2.5"/>
+                  <circle cx="148" cy="128" r="2.5"/><circle cx="165" cy="140" r="2.5"/>
+                  <circle cx="67" cy="163" r="2.5"/><circle cx="90" cy="173" r="2.5"/>
+                  <circle cx="124" cy="178" r="2.5"/><circle cx="158" cy="180" r="2.5"/>
+                  <circle cx="54" cy="202" r="2.5"/><circle cx="83" cy="211" r="2.5"/>
+                  <circle cx="112" cy="216" r="2.5"/><circle cx="160" cy="216" r="2.5"/><circle cx="190" cy="207" r="2.5"/>
+                </g>
+                <path class="tree-star" d="M120 8 125 21 139 22 128 31 132 45 120 37 108 45 112 31 101 22 115 21Z" fill="#e4bc70" stroke="#a77c3e" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M24 226 Q57 218 91 231 Q123 239 157 230 Q186 220 216 226 Q182 243 120 244 Q61 242 24 226Z" fill="#f3edf1"/>
+                <g class="menu-snow" fill="#f8fbff" stroke="#a99eae" stroke-width=".55">
+                  <circle cx="23" cy="0" r="2.1" style="--fall:4.8s;--delay:-1.3s"/>
+                  <circle cx="48" cy="0" r="1.5" style="--fall:6.1s;--delay:-4s"/>
+                  <circle cx="76" cy="0" r="2.2" style="--fall:5.2s;--delay:-2.7s"/>
+                  <circle cx="99" cy="0" r="1.5" style="--fall:6.4s;--delay:-5.5s"/>
+                  <circle cx="122" cy="0" r="2" style="--fall:4.6s;--delay:-3.1s"/>
+                  <circle cx="145" cy="0" r="1.5" style="--fall:5.8s;--delay:-.8s"/>
+                  <circle cx="167" cy="0" r="2.1" style="--fall:4.9s;--delay:-3.8s"/>
+                  <circle cx="193" cy="0" r="1.6" style="--fall:6.2s;--delay:-2s"/>
+                  <circle cx="216" cy="0" r="2" style="--fall:5.3s;--delay:-4.6s"/>
+                </g>
+              </svg>
+              <span class="page-title" data-new-year-menu-title>До Нового года</span>
+              <span class="new-year-countdown" aria-label="Обратный отсчёт до Нового года">
+                <span><b data-count="days">—</b><small>дн</small></span>
+                <span><b data-count="hours">—</b><small>ч</small></span>
+                <span><b data-count="minutes">—</b><small>мин</small></span>
+                <span><b data-count="seconds">—</b><small>сек</small></span>
+              </span>
+              <span class="page-accent" aria-hidden="true"></span>
+              <span class="page-open-hint">Открыть главу <span aria-hidden="true">→</span></span>
+            </button>
+          </section>
+        </div>
+        <div class="book-spread-face spread-back" id="spreadBack" aria-hidden="true" inert>
+          <section class="third-page" id="thirdPage" aria-labelledby="thirdPageTitle">
+            <div class="third-page-card">
+              <p class="third-page-number" aria-hidden="true">03</p>
+              <h1 id="thirdPageTitle" tabindex="-1">куда лезешь я еще не все продумал :)</h1>
+            </div>
+          </section>
+          <section class="fourth-page" id="fourthPage" aria-label="Страница 4">
+            <p class="fourth-page-number" id="fourthPageNumber" tabindex="-1">04</p>
+          </section>
+        </div>
+      </div>
+      <nav class="book-controls" aria-label="Управление страницами">
+        <button class="close-book-button" id="closeBookButton" type="button">Закрыть книгу</button>
+        <button class="page-control" id="previousPage" type="button" aria-label="Предыдущая страница">← Назад</button>
+        <span class="page-status" id="pageStatus" role="status" aria-live="polite">Разворот 01–02 из 03</span>
+        <button class="page-control" id="nextPage" type="button" aria-label="Следующая страница">Дальше →</button>
+        <span class="swipe-hint" aria-hidden="true">
+          <span>Листай</span>
+          <svg viewBox="0 0 76 28" focusable="false">
+            <path d="M70 8C53 22 31 23 10 13M25 4 9 13l16 7"></path>
+          </svg>
+        </span>
+      </nav>
+    </section>
+    <section class="chapter-two-view new-year-view" id="chapterTwoView" aria-labelledby="chapterTwoTitle" hidden>
+      <canvas class="fir-background" id="firBackground" aria-hidden="true"></canvas>
+      <canvas class="fir-lights" id="firLights" aria-hidden="true"></canvas>
+      <canvas class="fir-glitch" id="firGlitch" aria-hidden="true"></canvas>
+      <svg class="snow-ground" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="snow-back" x1="0" y1="0" x2="0" y2="1">
+            <stop stop-color="#b5c7d4"/><stop offset="1" stop-color="#607f99"/>
+          </linearGradient>
+          <linearGradient id="snow-front" x1="0" y1="0" x2=".12" y2="1">
+            <stop stop-color="#e7f0f4"/><stop offset=".35" stop-color="#becfdd"/><stop offset="1" stop-color="#879fb7"/>
+          </linearGradient>
+          <radialGradient id="snow-shadow">
+            <stop stop-color="#476780" stop-opacity=".6"/><stop offset="1" stop-color="#476780" stop-opacity="0"/>
+          </radialGradient>
+          <pattern id="snow-grain" width="57" height="31" patternUnits="userSpaceOnUse">
+            <circle cx="7" cy="8" r="1" fill="#fff" opacity=".55"/>
+            <circle cx="29" cy="21" r="1.3" fill="#fff" opacity=".45"/>
+            <circle cx="46" cy="5" r=".8" fill="#6d8ba5" opacity=".35"/>
+            <path d="M13 26h5m21-12h4" stroke="#f8fcff" stroke-width="1" opacity=".4"/>
+          </pattern>
+        </defs>
+        <path d="M0 66 Q95 43 198 65 T401 79 Q523 59 635 85 T866 79 Q990 52 1105 73 T1304 58 Q1380 43 1440 60 V220 H0Z" fill="url(#snow-back)"/>
+        <path d="M0 91 Q112 67 229 94 T447 100 Q561 79 679 104 T905 100 Q1041 77 1156 96 T1350 84 Q1401 78 1440 84 V220 H0Z" fill="url(#snow-front)"/>
+        <ellipse cx="720" cy="108" rx="188" ry="19" fill="url(#snow-shadow)"/>
+        <path d="M0 143 Q118 119 257 145 T527 150 Q656 128 800 150 T1094 142 Q1250 120 1440 140 V220 H0Z" fill="url(#snow-front)"/>
+        <path d="M0 143 Q118 119 257 145 T527 150 Q656 128 800 150 T1094 142 Q1250 120 1440 140 V220 H0Z" fill="url(#snow-grain)"/>
+        <path d="M22 146 Q134 127 252 148 M487 155 Q615 137 728 148 M994 150 Q1120 130 1233 137" fill="none" stroke="#f5faff" stroke-opacity=".5" stroke-width="2"/>
+      </svg>
+      <canvas class="fir-snow" id="firSnow" aria-hidden="true"></canvas>
+      <div class="new-year-shade" aria-hidden="true"></div>
+      <button class="book-return" id="returnFromChapterTwo" type="button">← К развороту</button>
+      <button class="garland-switch" type="button" role="switch" aria-checked="true">
+        <span class="rocker-housing" aria-hidden="true">
+          <span class="rocker-key"><span class="rocker-on">I</span><span class="rocker-off">O</span></span>
+        </span>
+        <span class="switch-label">Гирлянда включена</span>
+      </button>
+      <div class="fir-countdown">
+        <h1 id="chapterTwoTitle" tabindex="-1">До Нового года</h1>
+        <div class="fir-days" data-new-year-days>—</div>
+        <div class="fir-day-label" data-new-year-day-label>дней</div>
+        <div class="fir-clock" data-new-year-clock aria-label="Часы, минуты и секунды">00:00:00</div>
+      </div>
+      <div class="new-year-celebration" id="newYearCelebration" hidden>
+        <div class="celebration-tree" aria-hidden="true">
+          <canvas id="festiveTreeCanvas" width="1000" height="1200"></canvas>
+          <svg class="festive-tree-star" viewBox="0 0 500 600" focusable="false">
+            <g class="celebration-star">
+              <path d="M250 13 259 36 284 38 265 54 271 78 250 64 229 78 235 54 216 38 241 36Z" fill="#e6b65f" stroke="#ffe6a4" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M250 15 250 49 218 39 241 36Z M250 49 282 39 265 54 270 76Z" fill="#fff1ba" opacity=".8"/>
+            </g>
+          </svg>
+        </div>
+        <h2>С Новым Годом, Дашенька <button class="winter-heart" type="button" aria-label="Оценить новогодний подарок" aria-haspopup="dialog">💗</button></h2>
+      </div>
+      <div class="snow-burial" aria-hidden="true"></div>
+      <div class="winter-rating" role="dialog" aria-modal="true" aria-labelledby="winterRatingTitle" hidden>
+        <div class="winter-rating-card">
+          <svg class="winter-rating-frame" viewBox="0 0 500 340" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <pattern id="winter-tinsel" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+                <rect width="8" height="8" fill="#527b79"/>
+                <path d="M1 0v8M4 0v8M6.5 0v8" stroke="#b8d5d4" stroke-width="1.2"/>
+                <path d="M2.5 0v8" stroke="#e1c18a" stroke-width="1"/>
+              </pattern>
+            </defs>
+            <rect x="10" y="10" width="480" height="320" rx="22" fill="none" stroke="url(#winter-tinsel)" stroke-width="13"/>
+            <rect x="10" y="10" width="480" height="320" rx="22" fill="none" stroke="#d7bb79" stroke-width="7" stroke-dasharray="2 5"/>
+            <rect x="15" y="15" width="470" height="310" rx="18" fill="none" stroke="#a8d1d6" stroke-width="1.5"/>
+            <g class="winter-frame-lights">
+              <circle cx="45" cy="10" r="4" fill="#ffd68a"/><circle cx="112" cy="10" r="4" fill="#a5d9ef"/>
+              <circle cx="179" cy="10" r="4" fill="#f3a5bb"/><circle cx="250" cy="10" r="4" fill="#ffd68a"/>
+              <circle cx="321" cy="10" r="4" fill="#a5d9ef"/><circle cx="388" cy="10" r="4" fill="#f3a5bb"/>
+              <circle cx="455" cy="10" r="4" fill="#ffd68a"/><circle cx="10" cy="77" r="4" fill="#a5d9ef"/>
+              <circle cx="10" cy="145" r="4" fill="#f3a5bb"/><circle cx="10" cy="213" r="4" fill="#ffd68a"/>
+              <circle cx="10" cy="281" r="4" fill="#a5d9ef"/><circle cx="490" cy="77" r="4" fill="#f3a5bb"/>
+              <circle cx="490" cy="145" r="4" fill="#ffd68a"/><circle cx="490" cy="213" r="4" fill="#a5d9ef"/>
+              <circle cx="490" cy="281" r="4" fill="#f3a5bb"/><circle cx="45" cy="330" r="4" fill="#f3a5bb"/>
+              <circle cx="112" cy="330" r="4" fill="#ffd68a"/><circle cx="179" cy="330" r="4" fill="#a5d9ef"/>
+              <circle cx="250" cy="330" r="4" fill="#f3a5bb"/><circle cx="321" cy="330" r="4" fill="#ffd68a"/>
+              <circle cx="388" cy="330" r="4" fill="#a5d9ef"/><circle cx="455" cy="330" r="4" fill="#f3a5bb"/>
+            </g>
+          </svg>
+          <button class="winter-rating-close" type="button" aria-label="Закрыть оценку">×</button>
+          <div class="winter-rating-snow" aria-hidden="true">❄ ✦ ❄</div>
+          <h2 id="winterRatingTitle">Как тебе новогодняя глава?</h2>
+          <p>Выбери оценку от 0 до 10</p>
+          <div class="winter-rating-options" role="group" aria-label="Оценка от 0 до 10"></div>
+          <p class="winter-rating-feedback" role="status"></p>
+        </div>
+      </div>
+      <div class="new-year-preview">
+        <button class="preview-toggle" type="button" aria-expanded="false" aria-controls="previewForm">Проверить праздник</button>
+        <form class="preview-form" id="previewForm" hidden>
+          <label for="previewPin">PIN для проверки</label>
+          <div class="preview-input-row">
+            <input id="previewPin" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off" required>
+            <button type="submit">Открыть</button>
+          </div>
+          <p class="preview-feedback" role="status"></p>
+        </form>
+        <button class="preview-reset" type="button" hidden>Вернуть отсчёт</button>
+      </div>
+    </section>
+    <section class="gift-chapter" id="giftChapter" aria-label="Вступление" hidden>
+      <div class="scene" aria-label="Анимированная буква D из слов">
+        <canvas id="heart" aria-hidden="true"></canvas>
+        <button class="book-return" id="returnFromIntro" type="button">← К развороту</button>
+        <button class="love-button" id="loveButton" type="button">My Love</button>
+        <button class="easter-egg egg-one" type="button" aria-label="Показать анимацию розы">♡</button>
+        <button class="easter-egg egg-two" type="button" aria-label="Показать анимацию глаза">♡</button>
+        <button class="easter-egg egg-three" type="button" aria-label="Показать ликорис">♡</button>
+        <section class="rose-overlay" id="roseOverlay" aria-label="Роза для тебя" hidden>
+          <canvas id="roseCanvas" aria-hidden="true"></canvas>
+          <button class="rose-close" id="roseClose" type="button" aria-label="Закрыть анимацию">×</button>
+        </section>
+        <section class="rose-overlay eye-overlay" id="eyeOverlay" aria-label="Голубой ASCII-глаз" hidden>
+          <iframe id="eyeFrame" title="Интерактивный ASCII-глаз" src="about:blank"></iframe>
+          <div class="eye-whispers" aria-hidden="true">
+            <span class="whisper-one">I love you</span>
+            <span class="whisper-two">You are my happiness</span>
+            <span class="whisper-three">I adore you</span>
+            <span class="whisper-four">Always on my mind</span>
+            <span class="whisper-five">My favorite person</span>
+            <span class="whisper-six">I'm always by your side</span>
+          </div>
+          <canvas class="eye-caption" id="eyeCaption" role="img" aria-label="I’m watching you"></canvas>
+          <button class="rose-close" id="eyeClose" type="button" aria-label="Закрыть анимацию">×</button>
+        </section>
+        <section class="rose-overlay lycoris-overlay" id="lycorisOverlay" aria-label="Ликорис лучистый" hidden>
+          <canvas id="lycorisCanvas" aria-hidden="true"></canvas>
+          <div class="lycoris-signature" aria-label="A gift for you from Misellus">
+            <span>A gift for you from</span>
+            <button class="misellus-button" id="misellusButton" type="button">Misellus</button>
+          </div>
+          <div class="misellus-message" id="misellusMessage" role="dialog" aria-modal="true" aria-label="Личное сообщение" hidden>
+            <div class="misellus-message-card">
+              <button class="rose-close misellus-close" id="misellusClose" type="button" aria-label="Закрыть сообщение">×</button>
+              <p class="message-greeting">Привет Дашенька я надеюсь ты на все тыкала что видела )</p>
+              <p>Это твой любимый Кирюша говорит, как у тебя дела и как у тебя настроение?</p>
+              <p>Я надеюсь что все хорошо, как тебе подарок? от 0 до 10. Если что ты самая лучшая девушка на свете, твои <a class="message-link" href="https://www.youtube.com/watch?v=rnjbemXGNmw" target="_blank" rel="noopener noreferrer">глазааааа</a>. Я хотел сказать тебе чтобы ты не опускала руки и никогда не сдавалась, я надеюсь ты и останешься такой же доброй и веселой которая ты и есть сейчас. Я не любитель писать большие тексты так что прости что я почти ничего и не сказал. Люблю тебя сильно, моя Дашенька <button class="rating-heart" id="ratingHeart" type="button" aria-label="Оценить подарок">💗</button></p>
+            </div>
+          </div>
+          <div class="rating-dialog" id="ratingDialog" role="dialog" aria-modal="true" aria-labelledby="ratingTitle" hidden>
+            <div class="rating-card">
+              <button class="rose-close rating-close" id="ratingClose" type="button" aria-label="Закрыть оценку">×</button>
+              <h2 id="ratingTitle">Как тебе подарок?</h2>
+              <p class="rating-prompt">Поставь оценку от 0 до 10</p>
+              <div class="rating-options" role="group" aria-label="Оценка подарка от 0 до 10">
+                <button type="button" data-rating="0">0</button>
+                <button type="button" data-rating="1">1</button>
+                <button type="button" data-rating="2">2</button>
+                <button type="button" data-rating="3">3</button>
+                <button type="button" data-rating="4">4</button>
+                <button type="button" data-rating="5">5</button>
+                <button type="button" data-rating="6">6</button>
+                <button type="button" data-rating="7">7</button>
+                <button type="button" data-rating="8">8</button>
+                <button type="button" data-rating="9">9</button>
+                <button type="button" data-rating="10">10</button>
+              </div>
+              <p class="rating-feedback" id="ratingFeedback" aria-live="polite"></p>
+            </div>
+          </div>
+          <button class="rose-close" id="lycorisClose" type="button" aria-label="Закрыть анимацию ликориса">×</button>
+        </section>
+      </div>
+    </section>
+  </main>
+  <script src="new-year.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
