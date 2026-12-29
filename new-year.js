@@ -91,7 +91,6 @@
   let width = 0, height = 0, bulbs = [], sprites = [];
   let flakes = [], lastSnowTime = 0;
   function buryPageInSnow() {
-    if (reducedMotion.matches) return;
     snowBurial.classList.remove("is-burying");
     celebration.classList.remove("is-revealing");
     void snowBurial.offsetWidth;
@@ -300,7 +299,7 @@
     if (opening) {
       previewForm.hidden = false;
       previewToggle.setAttribute("aria-expanded", "true");
-      previewPin.focus();
+      previewPin.focus({ preventScroll: true });
     } else closePreviewForm();
   });
   previewForm.addEventListener("submit", event => {
@@ -312,7 +311,7 @@
     }
     previewActive = true;
     updateCelebration();
-    previewReset.focus();
+    previewReset.focus({ preventScroll: true });
   });
   previewForm.addEventListener("keydown", event => {
     if (event.key === "Escape") {
@@ -324,7 +323,7 @@
   previewReset.addEventListener("click", () => {
     previewActive = false;
     updateCelebration();
-    previewToggle.focus();
+    previewToggle.focus({ preventScroll: true });
   });
 
   function seededRandom(seed) {
@@ -512,8 +511,8 @@
   }
 
   function drawSnow(time) {
-    const dt = lastSnowTime && !reducedMotion.matches
-      ? Math.min(.08, (time - lastSnowTime) / 1000) : 0;
+    const dt = lastSnowTime
+      ? Math.min(.08, (time - lastSnowTime) / 1000) * (reducedMotion.matches ? .22 : 1) : 0;
     lastSnowTime = time;
     snowInk.clearRect(0, 0, width, height);
     snowInk.fillStyle = "#f4f8ff";
@@ -611,11 +610,11 @@
     glitchInk.globalAlpha = 1;
   }
   function tick(time) {
-    if (!running || reducedMotion.matches) return;
+    if (!running) return;
     if (time - lastDraw > (matchMedia("(pointer: coarse), (max-width: 700px)").matches ? 42 : 33)) {
-      drawLights(time);
+      if (!reducedMotion.matches) drawLights(time);
       drawSnow(time);
-      drawGlitch(time);
+      if (!reducedMotion.matches) drawGlitch(time);
       lastDraw = time;
     }
     frame = requestAnimationFrame(tick);
@@ -640,7 +639,7 @@
       nextGlitch = performance.now() + 6000;
       resizeScene();
       window.addEventListener("resize", onResize);
-      if (!reducedMotion.matches) frame = requestAnimationFrame(tick);
+      frame = requestAnimationFrame(tick);
     },
     stop() {
       running = false;
