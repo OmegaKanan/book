@@ -2679,3 +2679,145 @@ canvas {
     40%, 60% { opacity: 1; }
   }
 }
+
+
+/* Праздничный салют поверх страницы после снежного перехода. */
+.report-fireworks {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Неброские ёлочные украшения-воспоминания */
+.memory-baubles {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+.memory-bauble {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: clamp(25px, 3.8vw, 35px);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid rgba(255, 239, 190, .48);
+  border-radius: 50%;
+  color: #fff8df;
+  font: 700 14px/1 system-ui, sans-serif;
+  text-shadow: 0 1px 3px rgba(0,0,0,.65);
+  box-shadow: inset -4px -5px 8px rgba(0,0,0,.22), inset 3px 3px 6px rgba(255,255,255,.28), 0 0 7px rgba(255,220,145,.24);
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+  opacity: .84;
+  transition: transform .18s ease, filter .18s ease, opacity .18s ease;
+  animation: memory-bauble-glow 3.8s ease-in-out infinite alternate;
+}
+.memory-bauble:hover, .memory-bauble:focus-visible {
+  transform: scale(1.16);
+  filter: brightness(1.18);
+  opacity: 1;
+  outline: 2px solid rgba(255,244,201,.78);
+  outline-offset: 3px;
+}
+/* Хронология идёт снизу вверх: начало года — у основания, финал — у звезды. */
+.memory-bauble-1 { left: 31%; top: 76%; background: radial-gradient(circle at 32% 25%, #e8c5c9, #945064 58%, #503044); }
+.memory-bauble-2 { left: 63%; top: 64%; background: radial-gradient(circle at 32% 25%, #c5e1e9, #426d88 58%, #263e59); animation-delay: -.8s; }
+.memory-bauble-3 { left: 35%; top: 52%; background: radial-gradient(circle at 32% 25%, #e9dfc5, #9a7944 58%, #574323); animation-delay: -1.5s; }
+.memory-bauble-4 { left: 61%; top: 39%; background: radial-gradient(circle at 32% 25%, #d9cce8, #705985 58%, #3b2d50); animation-delay: -.4s; }
+.memory-bauble-5 {
+  left: 50%; top: 17%; transform: translateX(-50%);
+  width: clamp(31px, 4.4vw, 40px);
+  border: 1px solid rgba(255,245,190,.62);
+  background: radial-gradient(circle, #fff4b6, #bd8739 70%, #765021);
+  font-size: clamp(18px, 2.5vw, 23px);
+  text-shadow: 0 0 8px #ffe58d;
+}
+.memory-bauble-5:hover, .memory-bauble-5:focus-visible { transform: translateX(-50%) scale(1.16); }
+@keyframes memory-bauble-glow {
+  from { box-shadow: inset -4px -5px 8px rgba(0,0,0,.22), inset 3px 3px 6px rgba(255,255,255,.28), 0 0 5px rgba(255,220,145,.2); }
+  to { box-shadow: inset -4px -5px 8px rgba(0,0,0,.22), inset 3px 3px 6px rgba(255,255,255,.28), 0 0 12px rgba(255,220,145,.48); }
+}
+.memory-dialog, .memory-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: max(14px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  background: rgba(8, 10, 14, .78);
+  backdrop-filter: blur(9px);
+}
+.memory-dialog[hidden], .memory-lightbox[hidden] { display: none; }
+.memory-card {
+  position: relative;
+  width: min(680px, 94vw);
+  max-height: min(86svh, 820px);
+  overflow: auto;
+  padding: 42px clamp(18px, 4vw, 34px) 26px;
+  border: 1px solid rgba(239, 205, 143, .75);
+  border-radius: 22px;
+  color: #f8f0e5;
+  background: linear-gradient(145deg, rgba(38, 48, 39, .98), rgba(22, 27, 30, .98));
+  box-shadow: 0 18px 70px rgba(0,0,0,.55), inset 0 0 30px rgba(236,195,119,.08);
+}
+.memory-close, .memory-lightbox-close {
+  position: absolute;
+  top: 9px; right: 12px;
+  width: 38px; height: 38px;
+  border: 1px solid rgba(255,255,255,.28);
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(255,255,255,.1);
+  font-size: 27px;
+  cursor: pointer;
+}
+.memory-card h3 { margin: 4px 38px 16px; text-align: center; color: #f5d69c; font: 600 clamp(21px, 4vw, 29px)/1.2 Georgia, serif; }
+.memory-copy { margin: 0 auto 20px; max-width: 58ch; white-space: pre-wrap; text-align: left; font: 400 clamp(15px, 2.2vw, 18px)/1.65 Georgia, serif; }
+.memory-symbol { margin: 0 auto 8px; text-align: center; font-size: 42px; }
+.memory-symbol[hidden] { display: none; }
+.memory-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.memory-gallery:empty { display: none; }
+.memory-gallery img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 11px; border: 1px solid rgba(255,232,190,.25); cursor: zoom-in; }
+.memory-lightbox { z-index: 70; }
+.memory-lightbox img { max-width: min(94vw, 1100px); max-height: 86svh; object-fit: contain; border-radius: 8px; box-shadow: 0 15px 55px rgba(0,0,0,.55); }
+.memory-lightbox-close { position: fixed; top: max(12px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right)); z-index: 2; }
+@media (max-width: 700px) {
+  .memory-bauble { width: 27px; font-size: 12px; }
+  .memory-bauble-5 { width: 32px; font-size: 19px; }
+  .memory-card { width: 96vw; max-height: 88svh; padding: 40px 16px 20px; border-radius: 17px; }
+  .memory-card h3 { font-size: 22px; }
+  .memory-copy { font-size: 15px; line-height: 1.55; }
+  .memory-gallery { gap: 7px; }
+}
+@media (prefers-reduced-motion: reduce) { .memory-bauble { animation: none; transition: none; } }
+
+
+/* Большой поцелуй после максимальной оценки */
+.rating-kiss {
+  position: fixed;
+  z-index: 10000;
+  left: 50%;
+  top: 46%;
+  pointer-events: none;
+  font-size: clamp(110px, 34vw, 260px);
+  line-height: 1;
+  filter: drop-shadow(0 10px 24px rgba(255, 65, 125, .42));
+  transform: translate(-50%, -50%) scale(.15) rotate(-18deg);
+  animation: rating-kiss-pop 2.5s cubic-bezier(.18,.78,.22,1) both;
+}
+@keyframes rating-kiss-pop {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(.15) rotate(-18deg); }
+  18% { opacity: 1; transform: translate(-50%, -50%) scale(1.18) rotate(8deg); }
+  32% { transform: translate(-50%, -50%) scale(1) rotate(-5deg); }
+  72% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0); }
+  100% { opacity: 0; transform: translate(-50%, -58%) scale(.88) rotate(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rating-kiss { animation: none; opacity: 1; transform: translate(-50%, -50%); }
+}

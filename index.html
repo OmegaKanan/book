@@ -198,7 +198,7 @@
         <div class="fir-clock" data-new-year-clock aria-label="Часы, минуты и секунды">00:00:00</div>
       </div>
       <div class="new-year-celebration" id="newYearCelebration" hidden>
-        <div class="celebration-tree" aria-hidden="true">
+        <div class="celebration-tree" aria-label="Ёлка воспоминаний">
           <canvas id="festiveTreeCanvas" width="1000" height="1200"></canvas>
           <svg class="festive-tree-star" viewBox="0 0 500 600" focusable="false">
             <g class="celebration-star">
@@ -206,8 +206,28 @@
               <path d="M250 15 250 49 218 39 241 36Z M250 49 282 39 265 54 270 76Z" fill="#fff1ba" opacity=".8"/>
             </g>
           </svg>
+          <div class="memory-baubles" aria-label="Воспоминания за год">
+            <button class="memory-bauble memory-bauble-1" type="button" data-memory="0" aria-label="Открыть воспоминание: Начало года"></button>
+            <button class="memory-bauble memory-bauble-2" type="button" data-memory="1" aria-label="Открыть воспоминание: Новогоднее настроение"></button>
+            <button class="memory-bauble memory-bauble-3" type="button" data-memory="2" aria-label="Открыть воспоминание: Середина года"></button>
+            <button class="memory-bauble memory-bauble-4" type="button" data-memory="3" aria-label="Открыть воспоминание: Летние приключения"></button>
+            <button class="memory-bauble memory-bauble-5" type="button" data-memory="4" aria-label="Открыть воспоминание: После туч всегда выходит солнце"></button>
+          </div>
         </div>
         <h2>С Новым Годом, Дашенька <button class="winter-heart" type="button" aria-label="Оценить новогодний подарок" aria-haspopup="dialog">💗</button></h2>
+      </div>
+      <div class="memory-dialog" id="memoryDialog" role="dialog" aria-modal="true" aria-labelledby="memoryTitle" hidden>
+        <div class="memory-card">
+          <button class="memory-close" type="button" aria-label="Закрыть воспоминание">×</button>
+          <div class="memory-symbol" id="memorySymbol" aria-hidden="true"></div>
+          <h3 id="memoryTitle"></h3>
+          <p class="memory-copy" id="memoryCopy"></p>
+          <div class="memory-gallery" id="memoryGallery"></div>
+        </div>
+      </div>
+      <div class="memory-lightbox" id="memoryLightbox" role="dialog" aria-modal="true" aria-label="Фотография воспоминания" hidden>
+        <button class="memory-lightbox-close" type="button" aria-label="Закрыть фотографию">×</button>
+        <img id="memoryLightboxImage" alt="Фотография воспоминания">
       </div>
       <div class="snow-burial" aria-hidden="true"></div>
       <div class="winter-rating" role="dialog" aria-modal="true" aria-labelledby="winterRatingTitle" hidden>
