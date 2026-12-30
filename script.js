@@ -1003,6 +1003,73 @@
     "Девять из десяти! Что добавить до десятки? 👀",
     "Десять из десяти?! Ты сделала мой день 💖"
   ];
+  function launchRatingFireworks() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const canvas = document.createElement("canvas");
+    canvas.className = "report-fireworks";
+    canvas.setAttribute("aria-hidden", "true");
+    document.body.append(canvas);
+    const ctx = canvas.getContext("2d");
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const w = window.innerWidth, h = window.innerHeight;
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const palette = ["#ffd166", "#ff6b8a", "#8be9fd", "#c7a6ff", "#a8e6a1", "#fff2cc", "#ff9de2"];
+    const bursts = [];
+    const started = performance.now();
+    const duration = 9000;
+    let nextBurst = 0;
+    function burst(x, y, now) {
+      const color = palette[Math.floor(Math.random() * palette.length)];
+      const particles = [];
+      for (let i = 0; i < 125; i++) {
+        const angle = Math.PI * 2 * i / 125 + Math.random() * .08;
+        const speed = 1.5 + Math.random() * 4.1;
+        particles.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+          life: 1100 + Math.random() * 900, age: 0, size: 1.4 + Math.random() * 2.2 });
+      }
+      bursts.push({ color, particles });
+    }
+    function tick(now) {
+      const elapsed = now - started;
+      ctx.clearRect(0, 0, w, h);
+      if (elapsed < duration && now >= nextBurst) {
+        burst(w * (.12 + Math.random() * .76), h * (.12 + Math.random() * .42), now);
+        if (Math.random() > .35) burst(w * (.12 + Math.random() * .76), h * (.12 + Math.random() * .42), now);
+        nextBurst = now + 170 + Math.random() * 260;
+      }
+      for (let b = bursts.length - 1; b >= 0; b--) {
+        const group = bursts[b];
+        for (let i = group.particles.length - 1; i >= 0; i--) {
+          const p = group.particles[i];
+          p.age += 16;
+          const life = p.age / p.life;
+          if (life >= 1) { group.particles.splice(i, 1); continue; }
+          p.x += p.vx; p.y += p.vy; p.vx *= .986; p.vy = p.vy * .986 + .025;
+          ctx.globalAlpha = (1 - life) * .98;
+          ctx.fillStyle = group.color; ctx.shadowColor = group.color; ctx.shadowBlur = 12;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
+        }
+        if (!group.particles.length) bursts.splice(b, 1);
+      }
+      ctx.globalAlpha = 1; ctx.shadowBlur = 0;
+      if (elapsed < duration || bursts.length) requestAnimationFrame(tick);
+      else canvas.remove();
+    }
+    requestAnimationFrame(tick);
+  }
+
+
+  function showRatingKiss() {
+    const kiss = document.createElement("div");
+    kiss.className = "rating-kiss";
+    kiss.textContent = "💋";
+    kiss.setAttribute("aria-hidden", "true");
+    document.body.append(kiss);
+    window.setTimeout(() => kiss.remove(), 2600);
+  }
+
   ratingOptions.addEventListener("click", event => {
     const button = event.target.closest("button[data-rating]");
     if (!button) return;
@@ -1010,6 +1077,7 @@
     ratingOptions.querySelectorAll("button").forEach(option => option.classList.toggle("selected", option === button));
     const rating = Number(button.dataset.rating);
     ratingFeedback.textContent = ratingResponses[rating];
+    if (rating === 10) showRatingKiss();
   });
   misellusClose.addEventListener("click", closeMisellusMessage);
   misellusMessage.addEventListener("click", event => {

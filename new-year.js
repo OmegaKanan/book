@@ -54,6 +54,16 @@
     winterClose.focus({ preventScroll: true });
   });
   winterClose.addEventListener("click", () => closeWinterRating());
+
+  function showRatingKiss() {
+    const kiss = document.createElement("div");
+    kiss.className = "rating-kiss";
+    kiss.textContent = "💋";
+    kiss.setAttribute("aria-hidden", "true");
+    document.body.append(kiss);
+    window.setTimeout(() => kiss.remove(), 2600);
+  }
+
   winterRating.addEventListener("click", event => {
     if (event.target === winterRating) closeWinterRating();
     const option = event.target.closest("button[data-rating]");
@@ -61,7 +71,9 @@
     winterOptions.querySelectorAll("button").forEach(button => {
       button.setAttribute("aria-pressed", String(button === option));
     });
-    winterFeedback.textContent = winterResponses[Number(option.dataset.rating)];
+    const score = Number(option.dataset.rating);
+    winterFeedback.textContent = winterResponses[score];
+    if (score === 10) showRatingKiss();
   });
   winterRating.addEventListener("keydown", event => {
     if (event.key === "Escape") {
@@ -97,10 +109,178 @@
     snowBurial.classList.add("is-burying");
     celebration.classList.add("is-revealing");
   }
+
+  // Короткий праздничный салют после завершения снежного перехода.
+  let fireworksFrame = 0;
+  function launchFireworks() {
+    if (reducedMotion.matches) return;
+    const canvas = document.createElement("canvas");
+    canvas.className = "report-fireworks";
+    canvas.setAttribute("aria-hidden", "true");
+    document.body.append(canvas);
+    const ctx = canvas.getContext("2d");
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    let w = window.innerWidth, h = window.innerHeight;
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const palette = ["#ffd166", "#ff6b8a", "#8be9fd", "#c7a6ff", "#a8e6a1", "#fff2cc"];
+    const bursts = [];
+    const started = performance.now();
+    const duration = 8500;
+    let nextBurst = 0;
+
+    function burst(x, y, now) {
+      const color = palette[Math.floor(Math.random() * palette.length)];
+      const count = 110;
+      const particles = [];
+      for (let i = 0; i < count; i++) {
+        const angle = Math.PI * 2 * i / count + Math.random() * .08;
+        const speed = 1.2 + Math.random() * 3.2;
+        particles.push({
+          x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+          life: 900 + Math.random() * 650, age: 0,
+          size: 1.2 + Math.random() * 1.8
+        });
+      }
+      bursts.push({ color, particles, born: now });
+    }
+
+    function tick(now) {
+      const elapsed = now - started;
+      ctx.clearRect(0, 0, w, h);
+      if (elapsed < duration && now >= nextBurst) {
+        burst(w * (.16 + Math.random() * .68), h * (.13 + Math.random() * .42), now);
+        nextBurst = now + 180 + Math.random() * 260;
+      }
+      for (let b = bursts.length - 1; b >= 0; b--) {
+        const group = bursts[b];
+        for (let i = group.particles.length - 1; i >= 0; i--) {
+          const p = group.particles[i];
+          p.age += 16;
+          const life = p.age / p.life;
+          if (life >= 1) { group.particles.splice(i, 1); continue; }
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vx *= .985;
+          p.vy = p.vy * .985 + .035;
+          ctx.globalAlpha = (1 - life) * .95;
+          ctx.fillStyle = group.color;
+          ctx.shadowColor = group.color;
+          ctx.shadowBlur = 9;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        if (!group.particles.length) bursts.splice(b, 1);
+      }
+      ctx.globalAlpha = 1;
+      ctx.shadowBlur = 0;
+      if (elapsed < duration || bursts.length) {
+        fireworksFrame = requestAnimationFrame(tick);
+      } else {
+        canvas.remove();
+        fireworksFrame = 0;
+      }
+    }
+    cancelAnimationFrame(fireworksFrame);
+    fireworksFrame = requestAnimationFrame(tick);
+  }
+
   snowBurial.addEventListener("animationend", event => {
     if (event.target !== snowBurial || event.pseudoElement || event.animationName !== "snow-cover-fade") return;
     snowBurial.classList.remove("is-burying");
     celebration.classList.remove("is-revealing");
+    launchFireworks();
+  });
+
+  const memories = [
+    {
+      title: "Начало года",
+      text: "начало года было хорошим, мы пошли играть в майнкрафтик построили там домик ( ты построила  🙂) развились по полной и прошли этот мир, мне нравились ламповые разговоры с тобой ( да не каждый день ты могла говорить но все же ) и вообще что может быть лучше нежели играть в любимую игру с любимым человеком",
+      photos: ["start-01.jpg", "start-02.jpg", "start-03.jpg", "start-04.jpg", "start-05.jpg", "start-06.jpg", "start-07.jpg", "start-08.jpg"]
+    },
+    {
+      title: "Новогоднее настроение",
+      text: "Ну я хз что написать, просто красивое новогоднее фото которое мне пиздец как нравиться",
+      photos: ["newyear-photo.jpg"]
+    },
+    {
+      title: "Середина года",
+      text: "Впринципе про середину года я почти ничего сказать не могу( т.к не помню 🙂), у тебя было день рождение и вроде все что запомнилось из приятных событий",
+      symbol: "🙃"
+    },
+    {
+      title: "Летние приключения",
+      text: "Лето мне запомнилось одновременно классным событием и одновременно нет... ( про это будет в следующем шарике ) классное событие это заново забег в Майнкрафте с модами, я впринципе хз что еще сказать, ты мой самый любимый игрок в Майне :)",
+      photos: ["summer-01.jpg", "summer-02.jpg", "summer-03.jpg", "summer-04.jpg"]
+    },
+    {
+      title: "После туч всегда выходит солнце",
+      text: "Конечно на новый год не культурно говорить наверное о плохих событиях но все же скажу, наша ссора 5 августа которая мне въелась в память. Самая масштабная и длинная впринципе, но все же как говорится после туч всегда выходит солнце так что мы даже лучше стали друг друга понимать после нее. Из событий: я начал делать подарки в виде сайтов ( впринципе чем и сейчас занимаюсь 🙂)",
+    }
+  ];
+  const memoryDialog = document.getElementById("memoryDialog");
+  const memoryTitle = document.getElementById("memoryTitle");
+  const memoryCopy = document.getElementById("memoryCopy");
+  const memorySymbol = document.getElementById("memorySymbol");
+  const memoryGallery = document.getElementById("memoryGallery");
+  const memoryClose = memoryDialog.querySelector(".memory-close");
+  const memoryLightbox = document.getElementById("memoryLightbox");
+  const memoryLightboxImage = document.getElementById("memoryLightboxImage");
+  let memoryReturnFocus = null;
+
+  function closeMemoryLightbox() {
+    memoryLightbox.hidden = true;
+    memoryLightboxImage.removeAttribute("src");
+  }
+  function closeMemory() {
+    closeMemoryLightbox();
+    memoryDialog.hidden = true;
+    if (memoryReturnFocus) memoryReturnFocus.focus({ preventScroll: true });
+  }
+  function openMemory(index, trigger) {
+    const memory = memories[index];
+    if (!memory) return;
+    memoryReturnFocus = trigger;
+    memoryTitle.textContent = memory.title;
+    memoryCopy.textContent = memory.text;
+    memorySymbol.textContent = memory.symbol || "";
+    memorySymbol.hidden = !memory.symbol;
+    memoryGallery.replaceChildren();
+    (memory.photos || []).forEach((file, photoIndex) => {
+      const image = document.createElement("img");
+      image.src = `memories/${file}`;
+      image.alt = `Фотография ${photoIndex + 1}: ${memory.title}`;
+      image.loading = "eager";
+      image.decoding = "async";
+      image.addEventListener("click", () => {
+        memoryLightboxImage.src = image.src;
+        memoryLightboxImage.alt = image.alt;
+        memoryLightbox.hidden = false;
+        memoryLightbox.querySelector("button").focus({ preventScroll: true });
+      });
+      memoryGallery.append(image);
+    });
+    memoryDialog.hidden = false;
+    memoryClose.focus({ preventScroll: true });
+  }
+  celebration.querySelectorAll(".memory-bauble").forEach(button => {
+    button.addEventListener("click", () => openMemory(Number(button.dataset.memory), button));
+  });
+  memoryClose.addEventListener("click", closeMemory);
+  memoryDialog.addEventListener("click", event => {
+    if (event.target === memoryDialog) closeMemory();
+  });
+  memoryLightbox.querySelector(".memory-lightbox-close").addEventListener("click", closeMemoryLightbox);
+  memoryLightbox.addEventListener("click", event => {
+    if (event.target === memoryLightbox) closeMemoryLightbox();
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key !== "Escape") return;
+    if (!memoryLightbox.hidden) closeMemoryLightbox();
+    else if (!memoryDialog.hidden) closeMemory();
   });
 
   function drawFestiveTree() {
